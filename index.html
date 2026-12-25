@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PDF Atelier – fusionner et organiser des PDF</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>PDF Atelier</h1>
+    <p>Vos fichiers restent sur votre appareil.</p>
+  </header>
+  <main>
+    <label id="drop">
+      <input id="input" type="file" accept="application/pdf" multiple>
+      <strong>Ajouter des PDF</strong>
+      <span>Déposez-les ici ou touchez pour choisir</span>
+    </label>
+    <p id="status" role="status"></p>
+    <ul id="pages"></ul>
+  </main>
+  <footer id="bar" hidden>
+    <span id="count"></span>
+    <button id="clear">Tout effacer</button>
+    <button id="extract" disabled>Extraire la sélection</button>
+    <button id="merge" class="primary">Fusionner et télécharger</button>
+  </footer>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

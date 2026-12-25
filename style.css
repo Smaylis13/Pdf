@@ -1,0 +1,32 @@
+:root {
+  color-scheme: light dark;
+  --bg: #eef1f6; --card: #fff; --text: #172033; --muted: #5d6880;
+  --line: #cbd3e1; --accent: #3448d8;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #111724; --card: #1b2334; --text: #edf0f7; --muted: #9ea9c0; --line: #34405a; --accent: #6575f0; }
+}
+* { box-sizing: border-box; margin: 0; }
+body { font: 16px/1.5 system-ui, sans-serif; background: var(--bg); color: var(--text); padding-bottom: 9rem; }
+header, main { max-width: 960px; margin: auto; padding: 1.5rem 1rem 0; }
+h1 { font-size: 2rem; letter-spacing: -.02em; }
+header p, #drop span, #count, #status { color: var(--muted); }
+#drop { display: grid; place-items: center; gap: .25rem; padding: 2.5rem 1rem; text-align: center; cursor: pointer; background: var(--card); border: 2px dashed var(--line); border-radius: 16px; }
+#drop:hover, #drop.over, #drop:focus-within { border-color: var(--accent); }
+#drop strong { color: var(--accent); font-size: 1.25rem; }
+#drop input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+#status { padding: .75rem 0; }
+#pages { list-style: none; padding: 0; display: grid; gap: 1rem; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
+#pages li { background: var(--card); border: 2px solid transparent; border-radius: 12px; padding: .5rem; cursor: grab; }
+#pages li.selected { border-color: var(--accent); }
+.thumb { display: grid; place-items: center; width: 100%; aspect-ratio: 1; overflow: hidden; padding: 0; border: 0; background: none; }
+.thumb canvas { max-width: 90%; max-height: 90%; border: 1px solid var(--line); background: #fff; transition: transform .2s; }
+.name { font-size: .8rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin: .25rem 0; }
+.tools { display: flex; justify-content: space-between; }
+button { font: inherit; color: inherit; cursor: pointer; background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: .5rem .9rem; }
+.tools button { padding: .2rem .55rem; }
+button.primary { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 600; }
+button:disabled { opacity: .45; cursor: default; }
+button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+footer { position: fixed; inset: auto 0 0; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: .5rem; padding: .75rem; background: var(--card); border-top: 1px solid var(--line); }
+[hidden] { display: none !important; }
